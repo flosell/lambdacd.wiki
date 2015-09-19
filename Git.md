@@ -1,3 +1,5 @@
+Import: `(:require [lambdacd.steps.git :as git])`
+
 ### `wait-for-git [ctx repo-uri branch options]`
 
 Step that waits for a commit on the specified branch in the specified repository. Polls the repository in regular intervals.

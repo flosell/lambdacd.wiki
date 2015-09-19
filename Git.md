@@ -1,6 +1,4 @@
-# Git
-
-## `wait-for-git [ctx repo-uri branch options]`
+### `wait-for-git [ctx repo-uri branch options]`
 
 Step that waits for a commit on the specified branch in the specified repository. Polls the repository in regular intervals.
 
@@ -12,14 +10,14 @@ Returns:
 
 * `:revision` The revision of the most recent commit
 
-### Example:
+#### Example:
 
 ```clojure
 (defn wait-for-commit-on-lambdacd-repo [args ctx]
   (git/wait-for-git ctx "git@github.com:flosell/lambdacd.git" :ms-between-polls 1000))
 ```
 
-## `wait-with-details [ctx repo-uri branch options]`
+### `wait-with-details [ctx repo-uri branch options]`
 
 Same as `wait-for-git` but outputs details about the new commits it found. 
 
@@ -28,7 +26,7 @@ Returns:
 * `:revision` The revision of the most recent commit
 * `:commits` Information on the new commits. 
 
-Example: 
+#### Example:
 
 ```clojure
 (defn wait-for-commit-on-lambdacd-repo [args ctx]
@@ -36,7 +34,7 @@ Example:
 ```
 
 
-## `with-git [repo-uri steps]`
+### `with-git [repo-uri steps]`
 
 Returns a step that executes the given steps with a workspace where the given repository is checked out. Works best if the step before is `wait-for-git` as then it'll check out the revision found by wait-for-git. 
 
@@ -47,7 +45,7 @@ Input `args`:
 
 * `:cwd` contains the working directory where the repository is checked out
 
-Example: 
+#### Example:
 
 ```clojure
 (defn some-step [args ctx]

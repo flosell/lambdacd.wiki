@@ -20,7 +20,7 @@ The first argument taken by any LambdaCD build step is used to share data betwee
 It contains the output of the previous build-step plus, potentially, global values under the `:global` key.
 
 Container-Steps like `with-git` might also use `args` to communicate information to their children (e.g. the `:revision` in the case of `with-git`).
-Details on this can be found in the [documentation](/flosell/lambdacd/wiki/Built-In-Steps) of the respective container steps.
+Details on this can be found in the documentation of the respective container steps.
 
 ## `ctx`
 

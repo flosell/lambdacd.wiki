@@ -1,5 +1,3 @@
-**under construction**
-
 # Git
 
 ## `wait-for-git [ctx repo-uri branch options]`
@@ -58,18 +56,3 @@ Example:
 (defn with-repo [& steps]
   (git/with-git "git@github.com:flosell/lambdacd.git" steps))
 ```
-
-
-# Control Flow
-
-## `in-parallel`
-
-## `either`
-
-## `junction`
-
-## `run`
-
-# Manual Trigger
-
-# Shell

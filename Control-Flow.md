@@ -22,11 +22,13 @@ Executes child-steps sequentially, just like they would in a normal pipeline. Ca
 
 #### Example: 
 
+```clojure
 (def pipeline-structure
   `(;...
     (in-parallel
       (run do-something afterwards-do-something-else)
       (run do-something2 afterwards-do-something-else2))))
+```
 
 ### `either`
 
@@ -34,11 +36,13 @@ Executes all child-steps in parallel and returns after one of the childs was suc
 
 #### Example: 
 
+```clojure
 (def pipeline-structure
   `(;...
     (either
       wait-for-git-commit
       wait-for-manual-trigger)))
+```
 
 ### `junction`
 
@@ -46,9 +50,11 @@ Receives three children: A condition step and two steps, one of which will be ex
 
 #### Example: 
 
+```clojure
 (def pipeline-structure
   `(;...
     (junction
       some-condition
       step-on-success-of-condition
       step-on-failure-of-condition)))
+```

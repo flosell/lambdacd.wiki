@@ -38,3 +38,20 @@ This can be arbitrary data but a few keys have special meaning or are manditory:
 * `:global` (optional): Value must be a map. All key-value-pairs in this map will be provided to all subsequent steps under the `:global`-key of `args`.
   If more than one step returns global values, those will be merged.
   Global values can be helpful for information that is relevant for all steps in the pipeline, e.g. the version of artifacts built early in the pipeline
+* `:details`: This is interpreted by the UI to provide human readable informations about the build step and it's result, such as links to artifacts that were produced, informations on test runs and so on. It's an array of maps with three keys:
+  * `:label`: A text to be displayed
+  * `:href`: (optional): A URL to the text points to
+  * `:details`: (optional): Another set of details nested underneath this detail
+  Example:
+  ```clojure
+  {:status :success
+   :details [{:label "Some Links"
+              :details [{:label "Builds API"
+                         :href "/api/builds/"}
+                        {:label "Github"
+                         :href "https://github.com/flosell/lambdacd"}]}
+             {:label "Mock test results"
+              :details [{:label "Unit Tests: 0/10 failed"}
+                        {:label "Integration Tests Tests: 1/5 failed"}]}]}
+  ```
+  ![](img/details-example.png)

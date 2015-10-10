@@ -26,6 +26,8 @@ Details on this can be found in the documentation of the respective container st
 
 The second argument taken by any LambdaCD build step is used to access the LambdaCD context it is running in and provides meta-information about the current step and data to access LambdaCD APIs.
 
+See [Build Context](https://github.com/flosell/lambdacd/wiki/Build-Context-\(ctx\)) for details.
+
 # Output
 
 Every LambdaCD build step must return a map that contains the output of the step that will be passed on to the next step as `args`.

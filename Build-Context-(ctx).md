@@ -14,3 +14,6 @@ E.g. to update the output of your build step:
 (async/>!! (:result-channel ctx) [:out msg])
 ```
 
+### `:config`
+
+The config-value initially passed into `assemble-pipeline` 

@@ -2,4 +2,15 @@ Welcome to the lambdacd wiki!
 
 This documentation is still work in progress. If you have something that's worth knowing for everybody, don't hesitate to add it!
 
-Also check out the [docs](../tree/master/doc) folder and the [getting started guide](http://www.lambda.cd/getting-started/)
+* Building a Pipeline: 
+  * [Build Steps](https://github.com/flosell/lambdacd/wiki/Build-Steps)
+  * [Control Flow](https://github.com/flosell/lambdacd/wiki/Control-Flow)
+  * [Shell](https://github.com/flosell/lambdacd/wiki/Shell)
+  * [Git](https://github.com/flosell/lambdacd/wiki/Git)
+  * [Manual Triggers](https://github.com/flosell/lambdacd/wiki/Manual-Trigger)
+* Advanced Usage
+  * [Details about `ctx`](https://github.com/flosell/lambdacd/wiki/Build-Context-(ctx))
+  * [Pipeline Runners](https://github.com/flosell/lambdacd/wiki/Pipeline-Runners)
+  * [Pipeline Structure DSL](https://github.com/flosell/lambdacd/wiki/Pipeline-Structure-DSL)
+
+Also check out the [docs](https://github.com/flosell/lambdacd/blob/master/doc/) folder the [getting started guide](http://www.lambda.cd/getting-started/) and the [HOWTO](https://github.com/flosell/lambdacd/blob/master/doc/howto.md)

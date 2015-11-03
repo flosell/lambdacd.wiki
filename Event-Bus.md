@@ -27,3 +27,6 @@ Currently, the following topics are provided by LambdaCD:
  :step-id `(1 2 3)
  :step-result {:status :running}}
 ```
+
+# Custom topics
+Build pipelines or components can define their own classes of events just by publishing events to a topic of their choosing. For example, the [manual trigger](https://github.com/flosell/lambdacd/blob/master/src/clj/lambdacd/steps/manualtrigger.clj) uses this to notify build steps waiting for a user interaction once the user has clicked the trigger button in the UI. 

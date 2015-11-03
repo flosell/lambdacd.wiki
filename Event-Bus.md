@@ -30,3 +30,35 @@ Currently, the following topics are provided by LambdaCD:
 
 # Custom topics
 Build pipelines or components can define their own classes of events just by publishing events to a topic of their choosing. For example, the [manual trigger](https://github.com/flosell/lambdacd/blob/master/src/clj/lambdacd/steps/manualtrigger.clj) uses this to notify build steps waiting for a user interaction once the user has clicked the trigger button in the UI. 
+
+# Example
+
+```clojure 
+; Print all events to topic :foo-topic
+(ns events-example.core
+  (:require
+    [lambdacd.core :as lambdacd]
+    [lambdacd.event-bus :as event-bus]
+    [clojure.core.async :as async]))
+
+(defn print-all-foo-events [ctx]
+  (let [subscription (event-bus/subscribe ctx :foo-topic)
+        steps-finished (event-bus/only-payload subscription)]
+    (async/go-loop []
+      (if-let [event (async/<! steps-finished)]
+        (do
+          (println event)
+          (recur))))))
+
+(defn -main [& args]
+  (let [pipeline (lambdacd/assemble-pipeline pipeline/pipeline-def config)]
+    (print-all-foo-events (:context pipeline))))
+
+; Publishing an event on :foo-topic
+(ns events-example.steps
+  (:require [lambdacd.event-bus :as event-bus]))
+
+(defn some-step-that-publishes-foo [args ctx]
+  (event-bus/publish ctx :foo-topic {:some :data})
+  {:status :success})
+```

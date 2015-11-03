@@ -52,6 +52,7 @@ Build pipelines or components can define their own classes of events just by pub
 
 (defn -main [& args]
   (let [pipeline (lambdacd/assemble-pipeline pipeline/pipeline-def config)]
+    ; ...
     (print-all-foo-events (:context pipeline))))
 
 ; Publishing an event on :foo-topic

@@ -1,4 +1,4 @@
-Welcome to the lambdacd wiki!
+Welcome to the LambdaCD wiki!
 
 This documentation is still work in progress. If you have something that's worth knowing for everybody, don't hesitate to add it!
 

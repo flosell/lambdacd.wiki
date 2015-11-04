@@ -12,5 +12,6 @@ This documentation is still work in progress. If you have something that's worth
   * [Details about `ctx`](https://github.com/flosell/lambdacd/wiki/Build-Context-(ctx))
   * [Pipeline Runners](https://github.com/flosell/lambdacd/wiki/Pipeline-Runners)
   * [Pipeline Structure DSL](https://github.com/flosell/lambdacd/wiki/Pipeline-Structure-DSL)
+  * [Event Bus](https://github.com/flosell/lambdacd/wiki/Event-Bus)
 
 Also check out the [docs](https://github.com/flosell/lambdacd/blob/master/doc/) folder the [getting started guide](http://www.lambda.cd/getting-started/) and the [HOWTO](https://github.com/flosell/lambdacd/blob/master/doc/howto.md)

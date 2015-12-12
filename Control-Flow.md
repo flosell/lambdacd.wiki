@@ -58,3 +58,26 @@ Receives three children: A condition step and two steps, one of which will be ex
       step-on-success-of-condition
       step-on-failure-of-condition)))
 ```
+
+### `with-workspace`
+
+Creates a temporary workspace and passes it to child steps as the `:cwd` key in `args`. 
+
+#### Example: 
+
+```clojure
+(defn fetch-artifact [args ctx]
+  (shell/bash ctx (:cwd args) 
+    "wget http://example.com/some-hello-world-script"
+    "chmod +x some-hello-world-script"))
+
+(defn run-artifact [args ctx]
+  (shell/bash ctx (:cwd args) 
+    "./some-hello-world-script"))
+
+(def pipeline-structure
+  `(;...
+    (with-workspace
+      fetch-artifact
+      run-artifact)))
+```

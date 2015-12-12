@@ -60,6 +60,7 @@ Receives three children: A condition step and two steps, one of which will be ex
 ```
 
 ### `with-workspace`
+_(will be available in LambdaCD 0.6.1)_
 
 Creates a temporary workspace and passes it to child steps as the `:cwd` key in `args`. 
 

@@ -1,5 +1,3 @@
-# Guide: Clean up and refactor a complex pipeline structure
-
 In this guide, we are going to walk through some simple refactorings to make your build pipelines more expressive, 
 easier to read and easier to maintain. 
 

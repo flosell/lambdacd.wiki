@@ -1,4 +1,4 @@
-Import: (:require [lambdacd.steps.shell :as shell])
+Import: `(:require [lambdacd.steps.shell :as shell])`
 Requires: 
 * `bash` in `$PATH`
 

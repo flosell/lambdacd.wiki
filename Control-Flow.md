@@ -30,6 +30,23 @@ Executes child-steps sequentially, just like they would in a normal pipeline. Ca
       (run do-something2 afterwards-do-something-else2))))
 ```
 
+### `alias`
+
+Renames a step in the UI. 
+
+Example: 
+```clojure
+(def pipeline-structure
+  `(;...
+    (alias "test and build"
+      (run
+        run-tests
+        build-artifact))
+    (alias "wait for signoff"
+        wait-for-manual-trigger)))
+```
+
+
 ### `either`
 
 Executes all child-steps in parallel and returns after one of the childs was successful Then kills all remaining children. Returns success if at least one child was successful. Often used to have multiple triggers for a pipeline. 

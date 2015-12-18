@@ -174,7 +174,7 @@ Obviously, the steps don't do anything in this example but you get the point her
 
 In the last step, we made big improvements on the UI side. This time, the pipeline almost didn't change at all: 
 
-![](img/refactoring-guide/chaining-output.png)
+![](img/refactoring-guide/parameterized-steps.png)
 
 However, we got rid of some of our code duplications, making our pipeline code easier to understand and to maintain.
  

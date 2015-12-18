@@ -95,6 +95,45 @@ We can also rename some of LambdaCDs built-in steps to better fit the context th
 Combining `alias` and `run`, we end up with a much cleaner pipeline:
 ![](img/refactoring-guide/pipeline-with-aliases.png)
 
+```clojure
+(def pipeline-def
+  `(
+     (alias "triggers"
+            (either
+              wait-for-manual-trigger
+              wait-for-commit))
+
+     (alias "test and build"
+            (with-repo
+              run-unit-tests
+              run-acceptance-tests
+              build-artifact
+              publish-artifact))
+
+     (alias "deploy to CI"
+            (run
+              check-preconditions-ci
+              deploy-ci
+              smoke-test-ci
+              run-ci-tests))
+
+     (alias "deploy to QA"
+            (run
+              check-preconditions-qa
+              deploy-qa
+              smoke-test-qa))
+
+     (alias "wait for signoff"
+            wait-for-manual-trigger)
+
+     (alias "deploy to LIVE"
+            (run
+              check-preconditions-live
+              deploy-live
+              smoke-test-live
+              report-live-deployment))))
+```
+
 ## Step 1B: Compacting Steps
 
 While run and alias are great to group detailed steps, not every detail deserves its own step, clearly visible to everyone. 

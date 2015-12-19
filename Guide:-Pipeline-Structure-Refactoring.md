@@ -6,6 +6,10 @@ result is necessarily what you should aim for in every situation. Each of the st
 benefits and drawbacks in terms of complexity, maintainability and readability. Try them for yourself and mix and match
 what fits well in your context. 
 
+**The all the code and the refactorings made in this guide are available on GitHub:** 
+
+https://github.com/flosell/lambdacd-pipeline-structure-refactoring-example
+
 ## Intro: The initial set up
 
 We start off with a pipeline you might expect to find to test and deploy a typical web application: 

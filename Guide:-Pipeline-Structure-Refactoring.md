@@ -268,7 +268,8 @@ Now we just need to call it in our pipeline using the unquote-splicing operator 
               report-live-deployment))))
 ``` 
 
-This results in exactly the same pipeline structure but with one more piece of duplication removed from our code. 
+This results in exactly the same pipeline structure (I even wrote a [test](https://github.com/flosell/lambdacd-pipeline-structure-refactoring-example/blob/03-removing-structural-duplication/test/lambdacd_pipeline_structure_refactoring_example/pipeline_test.clj)
+to prove it) but with one more piece of duplication removed from our code. 
 
 ## Alternative: Compacting Steps
 

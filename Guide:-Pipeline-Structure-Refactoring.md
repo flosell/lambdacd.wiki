@@ -208,8 +208,64 @@ In the last step, we made big improvements on the UI side. This time, the pipeli
 
 ![](img/refactoring-guide/parameterized-steps.png)
 
-However, we got rid of some of our code duplications, making our pipeline code easier to understand and to maintain.
+## Step 3: Removing Structural Duplication
+
+In Step 2, we got rid of our step-duplicates by parameterizing. However, our pipeline still has some fragments that repeat
+for each environment: Each deployment checks preconditions, deploys and smoke tests. So let's try getting rid of this
+duplication as well. 
+
+*Note: This step contains some more advanced Clojure magic. If you are bothered by any of those strange symbols do, read
+up on Clojure Macros, (syntax) quoting and unquoting. For example, Leonardo Borges wrote up a nice [Cheatsheet](https://github.com/leonardoborges/clojure-macros-workshop/blob/master/CHEATSHEET.md)*
  
+So let's first create a function that generates the pipeline fragment for deployment:
+
+```clojure
+(defn deploy-steps [environment]
+  `((check-preconditions ~environment)
+     (deploy ~environment)
+     (smoke-test ~environment)))
+```
+
+This is a normal clojure function that returns a syntax quoted list. We need to unquote the `environment` parameter to
+fill in the real value. 
+
+Now we just need to call it in our pipeline using the unquote-splicing operator `~@` to get and unpack the result: 
+
+```clojure
+(def pipeline-def
+  `(
+     (alias "triggers"
+            (either
+              wait-for-manual-trigger
+              wait-for-commit))
+
+     (alias "test and build"
+            (with-repo
+              run-unit-tests
+              run-acceptance-tests
+              build-artifact
+              publish-artifact))
+
+     (alias "deploy to CI"
+            (run
+              ~@(deploy-steps :ci)
+              run-ci-tests))
+
+     (alias "deploy to QA"
+            (run
+              ~@(deploy-steps :qa)))
+
+     (alias "wait for signoff"
+            wait-for-manual-trigger)
+
+     (alias "deploy to LIVE"
+            (run
+              ~@(deploy-steps :live)
+              report-live-deployment))))
+``` 
+
+This results in exactly the same pipeline structure but with one more piece of duplication removed from our code. 
+
 ## Alternative: Compacting Steps
 
 In the previous steps, we have seen a couple of techniques to refactor pipelines with many detailed steps into something

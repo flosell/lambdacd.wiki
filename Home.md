@@ -2,7 +2,7 @@ Welcome to the LambdaCD wiki!
 
 This documentation is still work in progress. If you have something that's worth knowing for everybody, don't hesitate to add it!
 
-* Building a Pipeline: 
+* Building a Pipeline
   * [Build Steps](https://github.com/flosell/lambdacd/wiki/Build-Steps)
   * [Control Flow](https://github.com/flosell/lambdacd/wiki/Control-Flow)
   * [Shell](https://github.com/flosell/lambdacd/wiki/Shell)
@@ -13,5 +13,7 @@ This documentation is still work in progress. If you have something that's worth
   * [Pipeline Runners](https://github.com/flosell/lambdacd/wiki/Pipeline-Runners)
   * [Pipeline Structure DSL](https://github.com/flosell/lambdacd/wiki/Pipeline-Structure-DSL)
   * [Event Bus](https://github.com/flosell/lambdacd/wiki/Event-Bus)
+* Guides
+  * [Pipeline Structure Refactoring](https://github.com/flosell/lambdacd/wiki/Guide:-Pipeline-Structure-Refactoring)
 
 Also check out the [docs](https://github.com/flosell/lambdacd/blob/master/doc/) folder the [getting started guide](http://www.lambda.cd/getting-started/) and the [HOWTO](https://github.com/flosell/lambdacd/blob/master/doc/howto.md)

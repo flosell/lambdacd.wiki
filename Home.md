@@ -15,5 +15,7 @@ This documentation is still work in progress. If you have something that's worth
   * [Event Bus](https://github.com/flosell/lambdacd/wiki/Event-Bus)
 * Guides
   * [Pipeline Structure Refactoring](https://github.com/flosell/lambdacd/wiki/Guide:-Pipeline-Structure-Refactoring)
+* Reference
+  * [Logging](https://github.com/flosell/lambdacd/wiki/Logging)
 
 Also check out the [docs](https://github.com/flosell/lambdacd/blob/master/doc/) folder the [getting started guide](http://www.lambda.cd/getting-started/) and the [HOWTO](https://github.com/flosell/lambdacd/blob/master/doc/howto.md)

@@ -35,5 +35,5 @@ Returns a manual-trigger that prompts the user for input in the UI. Often used t
 The manual triggering mechanism consists of three parts: 
 
 * The `wait-for-manual-trigger` step: Immediately sends a random `:trigger-id` through the step-result-channel and then waits for this id to be sent on the `:manual-trigger-received` channel of the [Event Bus](https://github.com/flosell/lambdacd/wiki/Event-Bus)
-* The `ui-server`: Expsoses an endpoint that receives POST requests with trigger-ids and puts them on the [Event Bus](https://github.com/flosell/lambdacd/wiki/Event-Bus)
+* The `ui-server`: Exposes an endpoint that receives POST requests with trigger-ids and puts them on the [Event Bus](https://github.com/flosell/lambdacd/wiki/Event-Bus)
 * The UI: Detects steps with a trigger-id and renders a control that, when clicked, sends a post request to the server. 

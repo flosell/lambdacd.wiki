@@ -1,6 +1,6 @@
 The event-bus can be used to pass around or react to events happening in LambdaCD, such as updates to the state of a pipeline run. 
 
-It's based on the core.async [pub/sub](https://github.com/clojure/core.async/wiki/Pub-Sub) abstraction (a good introduction can be found [here](https://yobriefca.se/blog/2014/06/04/publish-and-subscribe-with-core-dot-asyncs-pub-and-sub/). 
+It's based on the core.async [pub/sub](https://github.com/clojure/core.async/wiki/Pub-Sub) abstraction (a good introduction can be found [here](https://yobriefca.se/blog/2014/06/04/publish-and-subscribe-with-core-dot-asyncs-pub-and-sub/)). 
 
 # Usage
 

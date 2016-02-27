@@ -45,6 +45,7 @@ This can be arbitrary data but a few keys have special meaning or are manditory:
   * `:href`: (optional): A URL to the text points to
   * `:raw`: (optional): Preformatted text, e.g. code or stack traces (supported since 0.7.1)
   * `:details`: (optional): Another set of details nested underneath this detail
+
   Example:
   ```clojure
   {:status  :success

@@ -43,17 +43,20 @@ This can be arbitrary data but a few keys have special meaning or are manditory:
 * `:details`: This is interpreted by the UI to provide human readable informations about the build step and it's result, such as links to artifacts that were produced, informations on test runs and so on. It's an array of maps with three keys:
   * `:label`: A text to be displayed
   * `:href`: (optional): A URL to the text points to
+  * `:raw`: (optional): Preformatted text, e.g. code or stack traces (supported since 0.7.1)
   * `:details`: (optional): Another set of details nested underneath this detail
   Example:
   ```clojure
-  {:status :success
-   :details [{:label "Some Links"
-              :details [{:label "Builds API"
-                         :href "/api/builds/"}
-                        {:label "Github"
-                         :href "https://github.com/flosell/lambdacd"}]}
-             {:label "Mock test results"
-              :details [{:label "Unit Tests: 0/10 failed"}
-                        {:label "Integration Tests Tests: 1/5 failed"}]}]}
+  {:status  :success
+     :details [{:label   "Some Links"
+                :details [{:label "Builds API"
+                           :href  "/api/builds/"}
+                          {:label "Github"
+                           :href  "https://github.com/flosell/lambdacd"}]}
+               {:label   "Mock test results"
+                :details [{:label "Unit Tests: 0/10 failed"}
+                          {:label   "Integration Tests Tests: 1/5 failed"
+                           :details [{:label "SomeTestClass.shouldBeFailingWhenTested"
+                                      :raw   "java.lang.AssertionError: expected:<0> but was:<10>\n\tat org.junit.Assert.fail(Assert.java:88)\n\tat org.junit.Assert.failNotEquals(Assert.java:743)\n\tat org.junit.Assert.assertEquals(Assert.java:118)"}]}]}]}
   ```
   ![](img/details-example.png)

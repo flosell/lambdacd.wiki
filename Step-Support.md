@@ -39,6 +39,8 @@ Useful if you want to combine several of your build steps into one more coarse-g
 
 Macro around `chain-steps` that allows defining chained steps inline. 
 
+(note bug [#93](https://github.com/flosell/lambdacd/issues/93) (fixed in versions >0.7.0))
+
 #### Example: 
 
 ```clojure

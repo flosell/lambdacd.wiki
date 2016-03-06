@@ -5,6 +5,7 @@ This documentation is still work in progress. If you have something that's worth
 * Building a Pipeline
   * [Build Steps](https://github.com/flosell/lambdacd/wiki/Build-Steps)
   * [Control Flow](https://github.com/flosell/lambdacd/wiki/Control-Flow)
+  * [Step Support](https://github.com/flosell/lambdacd/wiki/Step-Support)
   * [Shell](https://github.com/flosell/lambdacd/wiki/Shell)
   * [Git](https://github.com/flosell/lambdacd/wiki/Git)
   * [Manual Triggers](https://github.com/flosell/lambdacd/wiki/Manual-Trigger)

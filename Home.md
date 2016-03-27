@@ -18,5 +18,6 @@ This documentation is still work in progress. If you have something that's worth
   * [Pipeline Structure Refactoring](https://github.com/flosell/lambdacd/wiki/Guide:-Pipeline-Structure-Refactoring)
 * Reference
   * [Logging](https://github.com/flosell/lambdacd/wiki/Logging)
+  * [Configuration](https://github.com/flosell/lambdacd/wiki/Configuration)
 
 Also check out the [docs](https://github.com/flosell/lambdacd/blob/master/doc/) folder the [getting started guide](http://www.lambda.cd/getting-started/) and the [HOWTO](https://github.com/flosell/lambdacd/blob/master/doc/howto.md)

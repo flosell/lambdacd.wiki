@@ -3,6 +3,7 @@ LambdaCD is configurable through the config hash given to the `assemble-pipeline
 ```clojure
 (let [config {:home-dir home-dir
               :name "some pipeline"
+              :shutdown-sequence lambdacd.core/default-shutdown-sequence
               :ms-to-wait-for-shutdown (* 10 1000)
               :ui-config {:expand-active-default true
                           :expand-failures-default true}}
@@ -14,6 +15,7 @@ LambdaCD is configurable through the config hash given to the `assemble-pipeline
 This hash is used by a variety of components inside of LambdaCD. These options are currently available: 
 * `:home-dir`: Configures the directory used by LambdaCD to store internal data (e.g. build history, workspaces, ...)
 * `:name` (optional): If set, this name is displayed in the UI
+* `:shutdown-sequence` (optional): A function taking one argument (`ctx`) that is called when shutting down LambdaCD. Defaults to `default-shutdown-sequence` which stops the pipeline runner, kills active pipelines and finalizes persistence
 * `:ms-to-wait-for-shutdown` (optional): Max time in milliseconds to wait for build steps to be killed before continuing shutdown (since version 0.8.0). Defaults to 10 seconds.
 * `:ui-config` (optional): Configuration for the UI (since version 0.8.0)
   * `:expand-active-default`: Configures if active steps should be expanded by default

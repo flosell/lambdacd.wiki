@@ -62,3 +62,15 @@ Macro around `chain-steps` that allows defining chained steps inline.
                        (some-other-step injected-args injected-ctx))))
 
 ```
+
+### always-chain-steps [args ctx & steps]
+_(will be available in LambdaCD 0.9.0)_
+
+Like [`chain-steps`](#chain-steps-args-ctx--steps) but does not stop execution when one step fails.
+
+Useful if you want to combine several steps that should always have to be called, e.g. running tests and processing the test results independent of whether tests failed. 
+
+### always-chaining [args ctx & forms]
+_(will be available in LambdaCD 0.9.0)_
+
+Like [`chaining`](#chaining-args-ctx--forms) but does not stop execution when one step fails (see [`always-chain-steps`](#always-chain-steps-args-ctx--steps)).

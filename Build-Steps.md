@@ -31,7 +31,7 @@ See [Build Context](https://github.com/flosell/lambdacd/wiki/Build-Context-\(ctx
 # Output
 
 Every LambdaCD build step must return a map that contains the output of the step that will be passed on to the next step as `args`.
-This can be arbitrary data but a few keys have special meaning or are manditory:
+This can be arbitrary data but a few keys have special meaning or are mandatory:
 
 * `:status` (mandatory): Communicates the steps state. Can be `:success`, `:failure`, `:waiting` (only makes sense while a step is running) or `:killed`.
   Pipeline Steps need to be successful for the pipeline to continue.

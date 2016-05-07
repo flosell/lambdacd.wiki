@@ -61,3 +61,23 @@ This can be arbitrary data but a few keys have special meaning or are mandatory:
                                       :raw   "java.lang.AssertionError: expected:<0> but was:<10>\n\tat org.junit.Assert.fail(Assert.java:88)\n\tat org.junit.Assert.failNotEquals(Assert.java:743)\n\tat org.junit.Assert.assertEquals(Assert.java:118)"}]}]}]}
   ```
   ![](img/details-example.png)
+
+# Metadata
+
+Build Steps can declare metadata to inform LambdaCD how it should treat them: 
+
+```clojure
+(defn ^{:display-type :parallel} some-container-step [^:hide arg & children]
+  (do-something))
+```
+
+## Metadata on Steps: 
+
+* `:display-type`: Declares how a build step (especially container steps) are displayed in the UI
+  * `:step`: Normal build step (default for normal build steps)
+  * `:container`: children will be displayed sequentially (default for container steps)
+  * `:parallel`: children will be displayed to indicate they run in parallel
+* `:depends-on-previous-steps`: setting this indicates that this step can not be retriggered because it needs previous steps to run first (e.g. when steps share a workspace and a step consumes an artifact created in this workspace by a previous step)
+
+## Metadata on Arguments: 
+* `:hide`: Hides the argument in the UI

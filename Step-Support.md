@@ -78,4 +78,4 @@ Like [`chaining`](#chaining-args-ctx--forms) but does not stop execution when on
 ### last-step-status-wins [step-result]
 _(will be available in LambdaCD 0.9.4)_
 
-Utility function to change the status of `always-chaining` to the status of the last step. Per default, always-chaining executes all steps but returns `:failure` whenever one step in the chain fails. `last-step-status-wins` uses the results the individual steps of the chain to determine the status of the last step and returns this one. 
+Utility function to change the status of `always-chaining` to the status of the last step. Per default, always-chaining executes all steps but returns `:failure` whenever one step in the chain fails. `last-step-status-wins` uses the results the individual steps of the chain to determine the status of the last step and returns this one. (see #122 for details)

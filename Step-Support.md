@@ -74,3 +74,8 @@ Useful if you want to combine several steps that should always have to be called
 _(will be available in LambdaCD 0.9.0)_
 
 Like [`chaining`](#chaining-args-ctx--forms) but does not stop execution when one step fails (see [`always-chain-steps`](#always-chain-steps-args-ctx--steps)).
+
+### last-step-status-wins [step-result]
+_(will be available in LambdaCD 0.9.4)_
+
+Utility function to change the status of `always-chaining` to the status of the last step. Per default, always-chaining executes all steps but returns `:failure` whenever one step in the chain fails. `last-step-status-wins` uses the results the individual steps of the chain to determine the status of the last step and returns this one. 

@@ -18,7 +18,7 @@ This hash is used by a variety of components inside of LambdaCD. These options a
 * `:name` (optional): If set, this name is displayed in the UI
 * `:shutdown-sequence` (optional): A function taking one argument (`ctx`) that is called when shutting down LambdaCD. Defaults to `default-shutdown-sequence` which stops the pipeline runner, kills active pipelines and finalizes persistence (since version 0.8.0)
 * `:ms-to-wait-for-shutdown` (optional): Max time in milliseconds to wait for build steps to be killed before continuing shutdown (since version 0.8.0). Defaults to 10 seconds.
-* `:max-builds` (optional): Maximum number of builds to keep in history. Will truncate even if build is running so don't set this value too low. Defaults to `Integer/MAX_VALUE`
+* `:max-builds` (optional): Maximum number of builds to keep in history. Will truncate even if build is running so don't set this value too low. Defaults to `Integer/MAX_VALUE` (since version 0.9.5)
 * `:ui-config` (optional): Configuration for the UI (since version 0.8.0)
   * `:expand-active-default`: Configures if active steps should be expanded by default
   * `:expand-failures-default`: Configures if failed steps should be expanded by default

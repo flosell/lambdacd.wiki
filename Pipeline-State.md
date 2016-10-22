@@ -1,6 +1,6 @@
 # Accessing State
 
-The current and past state of pipelines and their structure can be accessed through the functions in [`lambdacd.state.core`](https://github.com/flosell/lambdacd/blob/master/src/clj/lambdacd/state/core.clj). For details, see the inline docstrings in the code. 
+The current and past state of pipelines and their structure can be accessed through the functions in [`lambdacd.state.core`](https://github.com/flosell/lambdacd/blob/master/src/clj/lambdacd/state/core.clj). This namespace provides a stable, easy to use wrapper around the functionalities of the pipeine state component. For details, see the inline docstrings in the code. 
 
 # Implementing custom storage
 

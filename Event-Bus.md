@@ -1,6 +1,13 @@
+# Overview 
+
 The event-bus can be used to pass around or react to events happening in LambdaCD, such as updates to the state of a pipeline run. 
 
-It's based on the core.async [pub/sub](https://github.com/clojure/core.async/wiki/Pub-Sub) abstraction (a good introduction can be found [here](https://yobriefca.se/blog/2014/06/04/publish-and-subscribe-with-core-dot-asyncs-pub-and-sub/)). 
+It's based on the core.async [pub/sub](https://github.com/clojure/core.async/wiki/Pub-Sub) abstraction (a good introduction can be found [here](https://yobriefca.se/blog/2014/06/04/publish-and-subscribe-with-core-dot-asyncs-pub-and-sub/)).
+
+A few things to keep in mind when working with the event-bus: 
+
+* Subscriptions are unordered and parallel: You can not assume that other event-handlers already processed the same event
+* Subscriptions block the publisher: If you are subscribing to an event, make sure you process it quickly as the publisher is only unblocked after all subscribers processed the event
 
 # Usage
 
@@ -21,13 +28,13 @@ Currently, the following topics are provided by LambdaCD:
  :step-id `(1 2 3)
  :final-result {:status :success :foo :baz}}
 ```
-* `:step-result-updated`: Event that gets triggered whenever a step updates it's result. For example used by pipeline-state components to save updates pipeline state to disk. The payload looks like this: 
+* `:step-result-updated`: Event that gets triggered whenever a step updates it's result. For example used by pipeline-state components to save updates to the pipeline state to disk. As event-handlers are unordered, you can not assume that these components already processed this event. Look at `:step-result-update-consumed` as an alternative. The payload looks like this: 
 ```clojure
 {:build-number 3
  :step-id `(1 2 3)
  :step-result {:status :running}}
 ```
-* `:step-result-update-consumed`: Event that gets triggered whenever a step-result update has been consumed by the pipeline state component. Prefer this event over `:step-result-updated` if you expect the update to be present in the pipeline state. (introduced in 0.11.0)
+* `:step-result-update-consumed`: Event that gets triggered whenever a step-result update has been consumed by the pipeline state component. Pipeline is the same as `:step-result-updated`. Prefer this event over `:step-result-updated` if you expect the update to be present in the pipeline state. (introduced in 0.11.0)
 
 # Custom topics
 Build pipelines or components can define their own classes of events just by publishing events to a topic of their choosing. For example, the [manual trigger](https://github.com/flosell/lambdacd/blob/master/src/clj/lambdacd/steps/manualtrigger.clj) uses this to notify build steps waiting for a user interaction once the user has clicked the trigger button in the UI. 

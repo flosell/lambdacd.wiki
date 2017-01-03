@@ -19,7 +19,7 @@ Usually used as a first pipeline step to start the pipeline or to wait for user 
 Returns a manual-trigger that prompts the user for input in the UI. Often used to parameterize a pipeline run, e.g. to specify a version to be deployed. 
 
 ```clojure
-(def wait-for-version
+(defn wait-for-version [args ctx] ;args not needed
   (manualtrigger/parameterized-trigger {:version { :desc "version to deploy"}} ctx))
 
 (def deploy-version [{version :version} ctx]

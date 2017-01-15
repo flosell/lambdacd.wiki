@@ -20,5 +20,6 @@ This documentation is still work in progress. If you have something that's worth
   * [Logging](https://github.com/flosell/lambdacd/wiki/Logging)
   * [Configuration](https://github.com/flosell/lambdacd/wiki/Configuration)
   * [Pipeline State](https://github.com/flosell/lambdacd/wiki/Pipeline State)
+  * [Build Metadata](https://github.com/flosell/lambdacd/wiki/Build Metadata)
 
 Also check out the [docs](https://github.com/flosell/lambdacd/blob/master/doc/) folder the [getting started guide](http://www.lambda.cd/getting-started/) and the [HOWTO](https://github.com/flosell/lambdacd/blob/master/doc/howto.md)

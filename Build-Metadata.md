@@ -9,6 +9,7 @@ Build Steps can retrieve and change build metadata by accessing the atom `:build
 Build Metadata is a map of mostly arbitrary values. However, some have special meaning for LambdaCD or a supporting library: 
 
 * `:human-readable-build-label` can be displayed instead of the build-number in the UI
+
 # Supporting functions 
 
 * `lambdacd.steps.support/assoc-metadata!` is a shorthand that simplifies an `assoc` on the build-metadata

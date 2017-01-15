@@ -17,3 +17,9 @@ E.g. to update the output of your build step:
 ### `:config`
 
 The config-value initially passed into `assemble-pipeline` 
+
+### `:build-metadata-atom` 
+_introduced in version 0.13.0_ 
+
+Atom that allows access to the current builds metadata. See [Build Metadata](https://github.com/flosell/lambdacd/wiki/Build Metadata) for details
+

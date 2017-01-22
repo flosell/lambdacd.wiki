@@ -23,19 +23,35 @@ The main entry-point is the [lambdacd.event-bus](https://github.com/flosell/lamb
 Currently, the following topics are provided by LambdaCD: 
 
 * `:step-finished`: Event that gets triggered after a build step is finished. Can be used to trigger notifications in other systems or to react a finished build step. For example used by [runners](https://github.com/flosell/lambdacd/blob/master/src/clj/lambdacd/runners.clj) to determine when to start a new pipeline-run. The payload looks like this: 
-```clojure
-{:build-number 3
- :step-id `(1 2 3)
- :final-result {:status :success :foo :baz}}
-```
+  
+  ```clojure
+  {:build-number 3
+   :step-id `(1 2 3)
+   :final-result {:status :success :foo :baz}}
+  ```
 * `:step-result-updated`: Event that gets triggered whenever a step updates it's result. For example used by pipeline-state components to save updates to the pipeline state to disk. As event-handlers are unordered, you can not assume that these components already processed this event. Look at `:step-result-update-consumed` as an alternative. The payload looks like this: 
-```clojure
-{:build-number 3
- :step-id `(1 2 3)
- :step-result {:status :running}}
-```
-* `:step-result-update-consumed`: Event that gets triggered whenever a step-result update has been consumed by the pipeline state component. Pipeline is the same as `:step-result-updated`. Prefer this event over `:step-result-updated` if you expect the update to be present in the pipeline state. (introduced in 0.11.0)
 
+  ```clojure
+ {:build-number 3
+  :step-id `(1 2 3)
+  :step-result {:status :running}}
+  ```
+* `:step-result-update-consumed`: Event that gets triggered whenever a step-result update has been consumed by the pipeline state component. Pipeline is the same as `:step-result-updated`. Prefer this event over `:step-result-updated` if you expect the update to be present in the pipeline state. (introduced in 0.11.0)
+* `:pipeline-started`: Event that gets triggered whenever a new build-pipeline gets started (this includes retriggered builds). (introduced in 0.13.0) The payload looks like this: 
+
+  ```clojure
+  {:build-number 10}
+  ```
+* `:pipeline-finished`: Event that gets triggered whenever a build-pipeline finishes. (introduced in 0.13.0) The payload looks like this: 
+
+  ```clojure
+  {:build-number 10  
+   :status  :success
+   :outputs {[1] {:status :success
+                  :step   1}
+             [2] {:status :success
+                  :step   2}}}
+  ```
 # Custom topics
 Build pipelines or components can define their own classes of events just by publishing events to a topic of their choosing. For example, the [manual trigger](https://github.com/flosell/lambdacd/blob/master/src/clj/lambdacd/steps/manualtrigger.clj) uses this to notify build steps waiting for a user interaction once the user has clicked the trigger button in the UI. 
 

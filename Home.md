@@ -16,6 +16,7 @@ This documentation is still work in progress. If you have something that's worth
   * [Event Bus](https://github.com/flosell/lambdacd/wiki/Event-Bus)
 * Guides
   * [Pipeline Structure Refactoring](https://github.com/flosell/lambdacd/wiki/Guide:-Pipeline-Structure-Refactoring)
+  * [auto-reloading with lein-ring](https://github.com/flosell/lambdacd/wiki/auto-reloading-with-lein-ring)
 * Reference
   * [Logging](https://github.com/flosell/lambdacd/wiki/Logging)
   * [Configuration](https://github.com/flosell/lambdacd/wiki/Configuration)

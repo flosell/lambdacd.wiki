@@ -9,6 +9,7 @@ Build Steps can retrieve and change build metadata by accessing the atom `:build
 (defn build-step-setting-build-label [args ctx]
   (support/assoc-metadata! ctx :human-readable-build-label "some-build-label")
   {:status :success})
+
 (defn build-step-setting-build-label-without-helper-functions [args ctx]
   (swap! (:build-metadata-atom ctx) #(assoc % :human-readable-build-label "some-build-label"))
   {:status :success})

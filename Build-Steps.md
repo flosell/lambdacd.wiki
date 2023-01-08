@@ -2,31 +2,32 @@
 
 LambdaCD build steps are regular clojure functions that fulfil a lightweight contract:
 
-* They must take two arguments, `args` and `ctx`
+* They must take two arguments, `ctx` and `args`
 * They must return a map with at least the key `:status` set.
 
 This makes the following the minimal correct LambdaCD build step:
 
 ```clojure
-(defn some-step [args ctx]
+(defn some-step [ctx args]
   {:status :success})
 ```
 
 # Input
 
+## `ctx`
+
+The first argument taken by any LambdaCD build step is used to access the LambdaCD context it is running in and provides meta-information about the current step and data to access LambdaCD APIs.
+
+See [Build Context](https://github.com/flosell/lambdacd/wiki/Build-Context-\(ctx\)) for details.
+
 ## `args`
 
-The first argument taken by any LambdaCD build step is used to share data between build steps.
+The second argument taken by any LambdaCD build step is used to share data between build steps.
 It contains the output of the previous build-step plus, potentially, global values under the `:global` key.
 
 Container-Steps like `with-git` might also use `args` to communicate information to their children (e.g. the `:revision` in the case of `with-git`).
 Details on this can be found in the documentation of the respective container steps.
 
-## `ctx`
-
-The second argument taken by any LambdaCD build step is used to access the LambdaCD context it is running in and provides meta-information about the current step and data to access LambdaCD APIs.
-
-See [Build Context](https://github.com/flosell/lambdacd/wiki/Build-Context-\(ctx\)) for details.
 
 # Output
 
